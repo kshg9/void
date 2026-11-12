@@ -8,10 +8,8 @@
     lib.mkIf config.extras.nvidia.enable {
       services.xserver.videoDrivers = [ "nvidia" ];
 
-      nixpkgs.config.cudaSupport = true;
-
       hardware.nvidia = {
-        open = false;
+        open = true;
         modesetting.enable = true;
 
         prime = {

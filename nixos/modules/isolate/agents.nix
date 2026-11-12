@@ -40,10 +40,32 @@
           (try-readwrite (noescape "~/Downloads"))
         ]
       );
+
+      antigravityPkg = llmPkgs.antigravity-cli;
+
+      antigravityJailed = jail "antigravity-cli" antigravityPkg (
+        with jail.combinators;
+        [
+          agent-runtime
+          (persist-home "antigravity-cli")
+          network
+          gui
+          gpu
+          unsafe-dbus
+          open-urls-in-browser
+
+          (try-readwrite "/tmp")
+
+          (try-readwrite (noescape "~/Projects"))
+          (try-readwrite (noescape "~/Documents"))
+          (try-readwrite (noescape "~/Downloads"))
+        ]
+      );
     in
     {
       packages = [
         (mkJailedDesktop claudeJailed claudePkg)
+        (mkJailedDesktop antigravityJailed antigravityPkg)
       ];
 
     };
