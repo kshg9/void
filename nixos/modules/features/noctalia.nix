@@ -66,12 +66,8 @@
                   wallpaper = {
                     directory = "~/Pictures/Wallhaven";
                   };
-                  accessibility = {
-                    ui_scale = 1.12;
-                  };
                   bar = {
                     default = {
-                      scale = 1.12;
                       position = "top";
                       thickness = 36;
                       margin_ends = 0;
