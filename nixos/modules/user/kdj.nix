@@ -87,6 +87,11 @@
           sioyek
           thunderbird-bin
           libreoffice
+
+          # Misc
+          krita
+          blender
+          godot
         ];
       };
     };

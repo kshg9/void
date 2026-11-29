@@ -63,6 +63,11 @@
         criticalPowerAction = "Hibernate";
       };
 
+      programs.xppen = {
+        enable = true;
+        package = pkgs.xppen_4;
+      };
+
       services.logind.settings = {
         Login = {
           HandleLidSwitch = "suspend-then-hibernate";
