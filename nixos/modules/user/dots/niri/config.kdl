@@ -39,7 +39,7 @@ window-rule {
 }
 spawn-at-startup "noctalia"
 output "eDP-1" {
-    scale 1.25
+    scale 1.2
 }
 binds {
     Mod+Shift+Slash {
