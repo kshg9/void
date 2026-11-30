@@ -52,6 +52,10 @@
                     font_family = "Atkinson Hyperlegible Next";
                     settings_show_advanced = true;
                     avatar_path = hjemLib.mkIf (avatar != null) avatar;
+
+                    launcher = {
+                      layout = "simple";
+                    };
                   };
                   theme = {
                     mode = "dark";

@@ -1,7 +1,7 @@
 window-rule {
     clip-to-geometry true
     draw-border-with-background false
-    geometry-corner-radius 10
+    geometry-corner-radius 6
 }
 window-rule {
     match app-id="^dev\\.noctalia\\.Noctalia$"
@@ -28,7 +28,7 @@ window-rule {
 window-rule {
     match app-id="^brave-origin"
     match app-id="firefox$"
-    geometry-corner-radius 8 8 0 0
+    geometry-corner-radius 6 6 0 0
 }
 window-rule {
     match app-id="^kitty$"
@@ -39,7 +39,7 @@ window-rule {
 }
 spawn-at-startup "noctalia"
 output "eDP-1" {
-    scale 1.2
+    scale 1.15
 }
 binds {
     Mod+Shift+Slash {
