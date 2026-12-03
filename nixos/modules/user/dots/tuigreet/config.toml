@@ -1,6 +1,9 @@
 [display]
 show_time = true
+time_format = "%A, %d %B  %H:%M"
 issue = false
+show_title = true
+custom_title = "Welcome to Uriel"
 
 [layout]
 width = 60
@@ -11,6 +14,15 @@ prompt_padding = 1
 [layout.widgets]
 time_position = "top"
 status_position = "bottom"
+
+[layout.widgets.status_bar]
+show_reset = true
+show_command = false
+show_session = true
+show_power = true
+show_background = false
+show_session_status = false
+show_caps_lock = true
 
 [remember]
 username = true
@@ -30,15 +42,16 @@ characters = "*"
 kind = "none"
 
 [theme]
-border = "magenta"
-text = "cyan"
-time = "red"
 container = "black"
-title = "cyan"
-prompt = "green"
-input = "red"
-action = "blue"
-button = "yellow"
+border = "blue"
+title = "brightyellow"
+text = "brightwhite"
+time = "cyan"
+greet = "brightyellow"
+prompt = "blue"
+input = "yellow"
+action = "green"
+button = "magenta"
 
 [session]
 command = "systemd-cat -t niri niri-session"
