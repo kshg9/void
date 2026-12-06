@@ -51,7 +51,6 @@
         devel.enable = true;
         lanzaboote.enable = true;
         nvidia.enable = true;
-        android.enable = true;
       };
 
       desktop.configNiri.enable = true;
