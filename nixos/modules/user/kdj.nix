@@ -25,6 +25,7 @@
           "wheel"
           "networkmanager"
           "libvirtd"
+          "incus-admin"
           "kvm"
           "lp"
           "lpadmin"

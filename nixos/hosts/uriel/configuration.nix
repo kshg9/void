@@ -48,6 +48,7 @@
       ];
 
       extras = {
+        container.enable = true;
         devel.enable = true;
         lanzaboote.enable = true;
         nvidia.enable = true;
