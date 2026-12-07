@@ -31,6 +31,7 @@
 
         gnome-text-editor
         junction
+        steam-run-free
       ];
 
       time.timeZone = "Asia/Kolkata";

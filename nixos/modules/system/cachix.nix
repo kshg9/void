@@ -6,8 +6,10 @@
         "https://nix-community.cachix.org"
         "https://noctalia.cachix.org"
         "https://cache.numtide.com"
+        "https://kshg9.cachix.org"
       ];
       extra-trusted-public-keys = [
+        "kshg9.cachix.org-1:L0w+khDGq6np2BB6jCPtPF9esrqbT6nmkDD9nt7RiwM="
         "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
