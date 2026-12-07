@@ -1,75 +1,23 @@
 {
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
-
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    impermanence.url = "github:nix-community/impermanence";
-    uriel-cache.url = "github:kshg9/uriel-cache";
-
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-index-database = {
-      url = "github:Mic92/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hjem = {
-      url = "github:feel-co/hjem";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hjem-impure = {
-      url = "github:Rexcrazy804/hjem-impure";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    wrappers = {
-      url = "github:nix-community/nix-wrapper-modules";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    noctalia.url = "github:noctalia-dev/noctalia/cachix";
-
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    llm-agents = {
-      url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    jail-nix = {
-      url = "sourcehut:~alexdavid/jail.nix";
-    };
-  };
-
   outputs =
-    inputs:
+    { self, ... }@args:
     let
-      inherit (inputs.nixpkgs) lib;
+      pins = (import ./.tack) {
+        overrides = args.tackOverrides or { };
+      };
+
+      inherit (pins.nixpkgs) lib;
       inherit (lib.fileset) toList fileFilter;
 
       isNixModule = file: file.hasExt "nix" && file.name != "flake.nix" && !lib.hasPrefix "_" file.name;
 
       importTree = path: toList (fileFilter isNixModule path);
 
-      mkFlake = inputs.flake-parts.lib.mkFlake { inherit inputs; };
+      mkFlake = pins.flake-parts.lib.mkFlake {
+        inputs = pins // {
+          inherit self;
+        };
+      };
     in
     mkFlake {
       imports =
@@ -77,8 +25,13 @@
         ++ importTree ./nixos/lib
         ++ importTree ./nixos/modules
         ++ importTree ./packages
-        ++ [ inputs.disko.flakeModules.default ];
+        ++ [ pins.disko.flakeModules.default ];
 
       systems = [ "x86_64-linux" ];
+      perSystem =
+        { system, ... }:
+        {
+          _module.args.pkgs = pins.nixpkgs.legacyPackages.${system};
+        };
     };
 }

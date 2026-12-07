@@ -1,11 +1,5 @@
-{ inputs, ... }: {
+{ ... }: {
   flake.nixosModules.nixTools = { pkgs, ... }: {
-    imports = [
-      inputs.nix-index-database.nixosModules.nix-index
-    ];
-
-    programs.nix-index-database.comma.enable = true;
-
     programs.direnv = {
       enable = true;
       silent = true;
