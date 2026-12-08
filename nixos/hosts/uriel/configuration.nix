@@ -27,6 +27,7 @@
         self.nixosModules.printer
         self.nixosModules.cachix
         self.nixosModules.sops
+        self.nixosModules.searx
         self.nixosModules.extras
         self.nixosModules.tailscale
         self.nixosModules.qemu
