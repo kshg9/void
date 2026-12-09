@@ -22,6 +22,15 @@
       use-xdg-base-directories = true;
       show-trace = true;
       builders-use-substitutes = true;
+
+      max-substitution-jobs = 6;
+      http-connections = 12;
+
+      max-jobs = 4;
+      cores = 3;
+
+      connect-timeout = 10;
+      stalled-download-timeout = 600;
     };
 
     nix.channel.enable = false;
