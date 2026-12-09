@@ -8,10 +8,7 @@
     { pkgs, config, ... }:
     let
       user = "kdj";
-      inherit (self.packages.${pkgs.stdenv.hostPlatform.system})
-        opencode
-        unisw
-        ;
+      inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) unisw;
       llmPkgs = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
     in
     {
@@ -45,7 +42,6 @@
         imports = [
           self.hjemModules.gtk
           self.hjemModules.isolate-apps
-          self.hjemModules.isolate-agents
         ];
 
         programs.noctalia.settings.include.files = [
@@ -57,7 +53,7 @@
           llmPkgs.pi
           llmPkgs.dsh
           llmPkgs.herdr
-          opencode
+          llmPkgs.opencode2
           unisw
 
           bubblewrap

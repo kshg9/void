@@ -40,6 +40,8 @@
       binfmt = true;
     };
 
+    programs.tack.enable = true;
+
     programs.nh = {
       enable = true;
       clean = {
