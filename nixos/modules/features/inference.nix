@@ -21,6 +21,8 @@
         flags = {
           # true means "pass the flag with no value"
           "--lowvram" = true;
+          "--cpu-vae" = true;
+          "--reserve-vram" = "1";
           "--base-directory" = "/home/kdj/comfyui";
         };
       };

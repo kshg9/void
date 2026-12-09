@@ -62,7 +62,6 @@
           python3
 
           yt-dlp
-          ddgr
           qbittorrent
           rclone
           gh
