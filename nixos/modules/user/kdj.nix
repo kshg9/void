@@ -70,7 +70,6 @@
           uv
           tmux
           zk
-          zeal
           jujutsu
           vscodium-fhs
 

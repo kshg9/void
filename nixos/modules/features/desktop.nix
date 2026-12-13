@@ -2,7 +2,6 @@
   flake.nixosModules.desktop =
     {
       pkgs,
-      config,
       lib,
       ...
     }:
@@ -20,6 +19,7 @@
 
       config = {
         services.xserver.enable = true;
+        services.gvfs.enable = true;
 
         services.greetd = {
           enable = true;
