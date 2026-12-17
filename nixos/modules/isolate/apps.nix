@@ -21,13 +21,13 @@
         with jail.combinators;
         [
           (persist-home "brave")
-          (write-text "/etc/brave/policies/managed/searx.json" (
+          (write-text "/etc/brave/policies/managed/noai-duckduckgo.json" (
             builtins.toJSON {
               DefaultSearchProviderEnabled = true;
-              DefaultSearchProviderKeyword = "searx";
-              DefaultSearchProviderName = "SearXNG";
-              DefaultSearchProviderImageURL = "http://127.0.0.1:8888/favicon.ico";
-              DefaultSearchProviderSearchURL = "http://127.0.0.1:8888/search?q={searchTerms}";
+              DefaultSearchProviderKeyword = "noai-duckduckgo";
+              DefaultSearchProviderName = "DuckDuckGo (No AI)";
+              DefaultSearchProviderImageURL = "https://noai.duckduckgo.com/favicon.ico";
+              DefaultSearchProviderSearchURL = "https://noai.duckduckgo.com/?q={searchTerms}";
             }
           ))
           network
