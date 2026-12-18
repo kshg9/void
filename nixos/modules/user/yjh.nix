@@ -4,10 +4,6 @@
 }:
 {
   flake.nixosModules.userYjh =
-    {
-      pkgs,
-      ...
-    }:
     let
       user = "yjh";
     in
@@ -18,17 +14,21 @@
 
       users.users.${user} = {
         extraGroups = [
+          "networkmanager"
           "lp"
-          "lpadmin"
         ];
         hashedPasswordFile = "/persist/passwords/${user}";
       };
+
+      systemd.tmpfiles.rules = [
+        "d /home/${user} 0700 ${user} users 3d"
+        "x /home/${user}/.config"
+      ];
 
       hjem.users.${user} = {
         imports = [
           self.hjemModules.gtk
         ];
       };
-
     };
 }

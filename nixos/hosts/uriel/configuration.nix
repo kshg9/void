@@ -109,8 +109,6 @@
       networking.networkmanager.enable = true;
 
       sops.defaultSopsFile = ./../../../secrets/uriel.yaml;
-      sops.secrets.github_ssh_private_key.owner = "kdj";
-      sops.secrets.github_ssh_pubkey.owner = "kdj";
       sops.secrets.vcs_ssh_private_key.owner = "kdj";
       sops.secrets.vcs_ssh_pubkey.owner = "kdj";
 

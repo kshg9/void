@@ -65,6 +65,7 @@
           qbittorrent
           rclone
           gh
+          forgejo-cli
 
           # dev
           uv

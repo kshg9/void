@@ -11,15 +11,18 @@
 [push]
 	autoSetupRemote = true
 
-[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
-		path = ~/.config/git/config.github
-
 [includeIf "hasconfig:remote.*.url:https://github.com/**"]
-		path = ~/.config/git/config.github
+	path = ~/.config/git/config.pers
+[includeIf "gitdir:~/Projects/alt/"]
+	path = ~/.config/git/config.alt
 
-[includeIf "hasconfig:remote.*.url:*codeberg.org*"]
+[includeIf "hasconfig:remote.*.url:https://codeberg.org/**"]
 	path = ~/.config/git/config.vcs
-[includeIf "hasconfig:remote.*.url:*tangled.sh*"]
+[includeIf "hasconfig:remote.*.url:git@codeberg.org:**/**"]
+	path = ~/.config/git/config.vcs
+[includeIf "hasconfig:remote.*.url:https://tangled.org/**"]
+	path = ~/.config/git/config.vcs
+[includeIf "hasconfig:remote.*.url:git@tangled.org:**/**"]
 	path = ~/.config/git/config.vcs
 
 [diff]
