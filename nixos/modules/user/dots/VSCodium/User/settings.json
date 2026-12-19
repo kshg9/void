@@ -13,6 +13,9 @@
     "files.insertFinalNewline": true,
     "git.openRepositoryInParentFolders": "never",
     "workbench.sideBar.location": "right",
+    "workbench.editorAssociations": {
+        "*.md": "vscode.markdown.preview.editor"
+    },
     "security.workspace.trust.enabled": false,
     "workbench.startupEditor": "none",
     "chat.disableAIFeatures": true,

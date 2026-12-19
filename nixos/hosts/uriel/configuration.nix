@@ -38,6 +38,7 @@
 
         # Neovim with its plugins, language servers and grammars from Nix.
         self.nixosModules.neovim
+        self.nixosModules.nushell
 
         self.nixosModules.inference
 
