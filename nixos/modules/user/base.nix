@@ -15,7 +15,7 @@
         isNormalUser = true;
         description = "${name}'s account";
         extraGroups = [ ];
-        shell = config.wrappers.nushell.wrapper;
+        shell = pkgs.fish;
       };
 
       environment.etc =

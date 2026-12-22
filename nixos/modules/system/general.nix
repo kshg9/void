@@ -58,6 +58,8 @@
         LC_TIME = "en_IN";
       };
 
+      programs.fish.enable = true;
+
       environment.variables = {
         BROWSER = "xdg-open";
       };
