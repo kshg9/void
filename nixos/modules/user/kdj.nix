@@ -57,8 +57,8 @@
           unisw
 
           bubblewrap
-          nodejs
           pnpm
+          bun
           python3
 
           yt-dlp
