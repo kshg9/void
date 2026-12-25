@@ -27,6 +27,7 @@
 
         documentation = {
           dev.enable = true;
+          doc.enable = false;
           man.cache.enable = true;
         };
       };

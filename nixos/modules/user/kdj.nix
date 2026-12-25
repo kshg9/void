@@ -52,13 +52,11 @@
           # AI agents
           llmPkgs.pi
           llmPkgs.dsh
-          llmPkgs.herdr
           llmPkgs.opencode2
           unisw
 
-          bubblewrap
-          pnpm
           bun
+          bubblewrap
           python3
 
           yt-dlp
