@@ -52,7 +52,6 @@
           # AI agents
           llmPkgs.pi
           llmPkgs.dsh
-          llmPkgs.herdr
           llmPkgs.opencode2
           unisw
 
