@@ -107,6 +107,8 @@
 
       networking.hostName = "uriel";
       networking.networkmanager.enable = true;
+      networking.networkmanager.wifi.powersave = false;
+      networking.networkmanager.insertNameservers = [ "1.1.1.1" "9.9.9.9" ];
 
       sops.defaultSopsFile = ./../../../secrets/uriel.yaml;
       sops.secrets.vcs_ssh_private_key.owner = "kdj";
