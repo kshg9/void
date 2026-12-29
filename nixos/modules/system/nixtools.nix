@@ -1,4 +1,4 @@
-{ ... }: {
+{ inputs, ... }: {
   flake.nixosModules.nixTools = { pkgs, ... }: {
     programs.direnv = {
       enable = true;
@@ -34,6 +34,7 @@
     };
 
     nix.channel.enable = false;
+    nix.registry.nixpkgs.flake = inputs.nixpkgs;
 
     programs.nix-ld = {
       enable = true;
