@@ -31,8 +31,8 @@
       environment.systemPackages = [
         pkgs.huggingface-cli
         cache.llama-cpp
-        cache.stable-diffusion-cpp
-        comfyui
+        # cache.stable-diffusion-cpp
+        # comfyui
       ];
     };
 }
