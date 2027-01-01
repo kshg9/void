@@ -42,6 +42,7 @@
         imports = [
           self.hjemModules.gtk
           self.hjemModules.isolate-apps
+          self.hjemModules.isolate-agents
         ];
 
         programs.noctalia.settings.include.files = [
